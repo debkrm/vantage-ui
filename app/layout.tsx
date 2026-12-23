@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import { RootProvider } from "fumadocs-ui/provider/next";
 import "./globals.css";
@@ -12,6 +12,11 @@ const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains",
   subsets: ["latin"],
 });
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#08090a",
+};
 
 export const metadata: Metadata = {
   title: "Vantage | Zero-Code API Testing",
@@ -28,7 +33,16 @@ export default function RootLayout({
       <body
         className={`${inter.variable} ${jetbrainsMono.variable} antialiased min-h-screen bg-background text-foreground flex flex-col`}
       >
-        <RootProvider>{children}</RootProvider>
+        <RootProvider
+          theme={{
+            forcedTheme: "dark",
+            defaultTheme: "dark",
+            enableSystem: false,
+            hotKey: false,
+          }}
+        >
+          {children}
+        </RootProvider>
       </body>
     </html>
   );
