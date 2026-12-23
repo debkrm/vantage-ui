@@ -29,7 +29,7 @@ export function ScriptCopyBtn({
   const [packageManager, setPackageManager] = useState(packageManagers[0]);
   const [copied, setCopied] = useState(false);
   const [highlightedCode, setHighlightedCode] = useState("");
-  const { theme } = useTheme();
+  const { resolvedTheme: theme } = useTheme();
   const command = commandMap[packageManager];
 
   useEffect(() => {
